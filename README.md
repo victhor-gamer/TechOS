@@ -14,9 +14,11 @@ TechOS is an experimental Debian-based Linux distribution project.
 
 ## Current status
 
-**TechOS 1.0 Unstable — early development.**
+**TechOS 1.0 Unstable — Live system in active testing.**
 
-The repository contains the TechOS Welcome application, a signed APT repository, and an initial live-build configuration for a bootable Debian Forky/Cinnamon ISO with the Debian Installer. The ISO is experimental and still requires a successful build and VM testing.
+The first 2.3 GB AMD64 Live ISO has been generated. QEMU-based boot validation is underway while the desktop, TechOS branding, boot splash, wallpaper, and Debian Installer integration are being checked. This is an experimental development build, not a stable release; hardware compatibility and installation still need further testing.
+
+Recent work includes TechOS-branded GRUB/Syslinux boot artwork, a Plymouth boot animation, Cinnamon wallpaper configuration, installer branding assets, and TechOS Welcome 0.1.2.
 
 ## First application: TechOS Welcome
 

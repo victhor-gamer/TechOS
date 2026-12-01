@@ -2,36 +2,36 @@
 set -eu
 
 ROOT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
-PACKAGE_DIR="$ROOT_DIR/packages/techos-welcome"
-APP_SOURCE="$ROOT_DIR/apps/techos-welcome/src/techos_welcome.py"
-STAGE_DIR="$ROOT_DIR/build/techos-welcome"
 OUTPUT_DIR="$ROOT_DIR/build"
 
-if ! command -v dpkg-deb >/dev/null 2>&1; then
-    echo "Error: dpkg-deb is required. Install the dpkg package tools." >&2
+command -v dpkg-deb >/dev/null 2>&1 || {
+    echo "Error: dpkg-deb is required." >&2
     exit 1
-fi
+}
 
-if [ ! -f "$APP_SOURCE" ]; then
-    echo "Error: TechOS Welcome source file was not found." >&2
-    exit 1
-fi
+build_package() {
+    name="$1"
+    version="$2"
+    source="$3"
+    package="$ROOT_DIR/packages/$name"
+    stage="$OUTPUT_DIR/$name"
 
-rm -rf "$STAGE_DIR"
-mkdir -p "$STAGE_DIR/DEBIAN" \
-    "$STAGE_DIR/usr/bin" \
-    "$STAGE_DIR/usr/lib/techos-welcome" \
-    "$STAGE_DIR/usr/share/applications"
+    [ -f "$source" ] || {
+        echo "Error: source not found: $source" >&2
+        exit 1
+    }
 
-cp -R "$PACKAGE_DIR/DEBIAN/." "$STAGE_DIR/DEBIAN/"
-cp "$PACKAGE_DIR/usr/bin/techos-welcome" "$STAGE_DIR/usr/bin/"
-cp "$PACKAGE_DIR/usr/share/applications/techos-welcome.desktop" \
-    "$STAGE_DIR/usr/share/applications/"
-cp "$APP_SOURCE" "$STAGE_DIR/usr/lib/techos-welcome/"
+    rm -rf "$stage"
+    mkdir -p "$stage/DEBIAN" "$stage/usr/bin" "$stage/usr/lib/$name" "$stage/usr/share/applications"
+    cp -R "$package/DEBIAN/." "$stage/DEBIAN/"
+    cp "$package/usr/bin/$name" "$stage/usr/bin/"
+    cp "$package/usr/share/applications/$name.desktop" "$stage/usr/share/applications/"
+    cp "$source" "$stage/usr/lib/$name/"
+    chmod 0755 "$stage/usr/bin/$name"
+    dpkg-deb --root-owner-group --build "$stage" "$OUTPUT_DIR/${name}_${version}_all.deb"
+    echo "Package created: $OUTPUT_DIR/${name}_${version}_all.deb"
+}
 
-chmod 0755 "$STAGE_DIR/usr/bin/techos-welcome"
 mkdir -p "$OUTPUT_DIR"
-dpkg-deb --root-owner-group --build "$STAGE_DIR" \
-    "$OUTPUT_DIR/techos-welcome_0.1.0_all.deb"
-
-echo "Package created: $OUTPUT_DIR/techos-welcome_0.1.0_all.deb"
+build_package techos-welcome 0.1.0 "$ROOT_DIR/apps/techos-welcome/src/techos_welcome.py"
+build_package techos-help 0.1.0 "$ROOT_DIR/apps/techos-help/src/techos_help.py"

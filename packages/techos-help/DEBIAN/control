@@ -1,0 +1,9 @@
+Package: techos-help
+Version: 0.1.0
+Section: games
+Priority: optional
+Architecture: all
+Maintainer: TechOS Project <maintainers@techos.invalid>
+Depends: python3, python3-tk, pkexec, apt
+Description: Graphical game browser and installer for TechOS
+ Search and install games from configured APT repositories and Flathub.

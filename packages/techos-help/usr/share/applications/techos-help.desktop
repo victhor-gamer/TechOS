@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TechOS Help
+Comment=Search and install games
+Exec=techos-help
+Icon=applications-games
+Terminal=false
+Categories=Game;System;
+StartupNotify=true

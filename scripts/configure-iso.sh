@@ -11,6 +11,7 @@ fi
 sh scripts/build-deb.sh
 mkdir -p config/packages.chroot
 cp build/techos-welcome_0.1.0_all.deb config/packages.chroot/
+cp build/techos-help_0.1.0_all.deb config/packages.chroot/
 
 lb config \
     --mode debian \

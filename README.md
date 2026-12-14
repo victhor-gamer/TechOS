@@ -1,42 +1,56 @@
-# TechOS
+# TechOS Mini
 
-**O futuro que o passado imaginou, continua.**
+**TechOS — O futuro que o passado imaginou, continua.**
 
-TechOS is an experimental Debian-based Linux distribution project.
+TechOS Mini is an experimental, lightweight, Debian-based Linux distribution for AMD64 (x86_64) computers. It is designed to keep the desktop simple and responsive on low-memory hardware.
 
-## Project goals
+## TechOS Mini at a glance
 
-- Build a customized Debian-based operating system.
-- Target AMD64 (x86_64) computers first.
-- Use Cinnamon as the planned desktop environment.
-- Develop original TechOS applications and system tools.
-- Create a recognizable Frutiger Aero-inspired visual identity.
+- **Base:** Debian (Forky / Debian 14 development series)
+- **Architecture:** AMD64 (64-bit)
+- **Desktop environment:** JWM
+- **Display manager:** LightDM
+- **Installer:** Debian Installer (GTK)
+- **Package management:** APT
+- **Virtual machine testing:** QEMU/KVM
+
+## Memory requirements
+
+These values reflect the current QEMU tests, not universal hardware guarantees.
+
+| RAM | Status |
+| ---: | --- |
+| 285 MB | Lowest tested configuration that reached the desktop; experimental |
+| 512 MB | Desktop and Firefox startup tested; constrained |
+| 1 GB | Recommended |
+| 2 GB | Comfortable browsing test; Firefox opened multiple tabs smoothly |
+| 4 GB | Additional memory headroom for multitasking |
+
+The 285 MB result is a laboratory test, not a practical recommendation for everyday browsing. Applications such as Firefox need substantially more memory than the base JWM desktop.
 
 ## Current status
 
-**TechOS 1.0 Unstable — Live system in active testing.**
+**TechOS Mini 1.0 Unstable — experimental development build.**
 
-The first 2.3 GB AMD64 Live ISO has been generated. QEMU-based boot validation is underway while the desktop, TechOS branding, boot splash, wallpaper, and Debian Installer integration are being checked. This is an experimental development build, not a stable release; hardware compatibility and installation still need further testing.
+The system has been booted and installed in QEMU. The JWM desktop and LightDM login have been tested, including low-memory configurations. Firefox was also launched and used for basic page-loading and multi-tab tests.
 
-Recent work includes TechOS-branded GRUB/Syslinux boot artwork, a Plymouth boot animation, Cinnamon wallpaper configuration, installer branding assets, and TechOS Welcome 0.1.2.
+Installation, hardware compatibility, networking, package selection, and performance still require broader testing on real computers. Results may vary depending on the virtual machine configuration and hardware.
 
-## First application: TechOS Welcome
+## Project goals
 
-Run on a Debian-based development system with Python 3 and Tkinter:
+- Keep the base system lightweight.
+- Provide a usable 64-bit Debian-based desktop on modest hardware.
+- Maintain a simple JWM interface.
+- Develop TechOS-branded applications and system tools.
+- Build a recognizable TechOS visual identity.
 
-```sh
-python3 apps/techos-welcome/src/techos_welcome.py
-```
+## Building
 
-Build its Debian package (requires `dpkg-deb`):
+Build instructions and scripts are maintained in the repository. Start with:
 
-```sh
-sh scripts/build-deb.sh
-```
-
-Configure and build the experimental ISO with `./scripts/configure-iso.sh` followed by `sudo ./scripts/build-iso.sh`. See [Build Guide](docs/BUILD.md).
-
-See [Development Guide](docs/DEVELOPMENT.md) and [Testing Guide](docs/TESTING.md).
+- [Build Guide](docs/BUILD.md)
+- [Development Guide](docs/DEVELOPMENT.md)
+- [Testing Guide](docs/TESTING.md)
 
 ## Documentation
 
@@ -53,7 +67,7 @@ See [Development Guide](docs/DEVELOPMENT.md) and [Testing Guide](docs/TESTING.md
 
 ## Contributing
 
-Contributions, bug reports, and feature suggestions are welcome. Read [CONTRIBUTING.md](docs/CONTRIBUTING.md) before opening a pull request.
+TechOS is an experimental project. Bug reports, test results, and suggestions are welcome. Read [CONTRIBUTING.md](docs/CONTRIBUTING.md) before opening a pull request.
 
 ## License
 

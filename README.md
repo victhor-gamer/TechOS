@@ -1,56 +1,82 @@
-# TechOS Mini
+# TechOS
 
 **TechOS — O futuro que o passado imaginou, continua.**
 
-TechOS Mini is an experimental, lightweight, Debian-based Linux distribution for AMD64 (x86_64) computers. It is designed to keep the desktop simple and responsive on low-memory hardware.
+TechOS is an experimental Debian-based Linux distribution project. The repository contains two editions: **TechOS Normal**, the full-featured Live ISO project, and **TechOS Mini**, a lightweight JWM-based edition for low-memory computers.
 
-## TechOS Mini at a glance
+## Editions
+
+### TechOS Normal
+
+TechOS Normal is the main edition, focused on a customized Debian Live system with a complete desktop experience and TechOS branding.
+
+- **Base:** Debian (Forky / Debian 14 development series)
+- **Architecture:** AMD64 (x86_64)
+- **Desktop:** Cinnamon (planned/configured for the main edition)
+- **Image type:** Debian Live ISO with Debian Installer integration
+- **Status:** TechOS 1.0 Unstable — experimental development and testing
+
+The first AMD64 Live ISO was generated and has been undergoing QEMU boot and installer validation. Work on the main edition includes TechOS boot artwork, Plymouth animation, wallpaper and installer branding, and TechOS Welcome.
+
+### TechOS Mini
+
+TechOS Mini is the lightweight edition, designed to keep the base desktop usable on modest hardware.
 
 - **Base:** Debian (Forky / Debian 14 development series)
 - **Architecture:** AMD64 (64-bit)
-- **Desktop environment:** JWM
+- **Desktop:** JWM
 - **Display manager:** LightDM
 - **Installer:** Debian Installer (GTK)
 - **Package management:** APT
 - **Virtual machine testing:** QEMU/KVM
 
-## Memory requirements
+#### Memory requirements
 
 These values reflect the current QEMU tests, not universal hardware guarantees.
 
 | RAM | Status |
 | ---: | --- |
 | 285 MB | Lowest tested configuration that reached the desktop; experimental |
-| 512 MB | Desktop and Firefox startup tested; constrained |
+| 512 MB | Low-memory configuration; constrained |
 | 1 GB | Recommended |
-| 2 GB | Comfortable browsing test; Firefox opened multiple tabs smoothly |
+| 2 GB | Firefox multi-tab browsing tested smoothly |
 | 4 GB | Additional memory headroom for multitasking |
 
-The 285 MB result is a laboratory test, not a practical recommendation for everyday browsing. Applications such as Firefox need substantially more memory than the base JWM desktop.
+The 285 MB result is a laboratory test of the base desktop, not a practical recommendation for everyday browsing. Applications such as Firefox need substantially more memory. Actual results depend on hardware, applications, and VM settings.
 
-## Current status
+## Current project status
 
-**TechOS Mini 1.0 Unstable — experimental development build.**
+Both editions are experimental and may change.
 
-The system has been booted and installed in QEMU. The JWM desktop and LightDM login have been tested, including low-memory configurations. Firefox was also launched and used for basic page-loading and multi-tab tests.
+- **TechOS Normal:** Live ISO generation and QEMU boot/installer validation are in progress. Hardware compatibility and installation need further testing.
+- **TechOS Mini:** JWM and LightDM have been tested in QEMU at low memory settings. Firefox was launched and used for basic page-loading and multi-tab tests.
 
-Installation, hardware compatibility, networking, package selection, and performance still require broader testing on real computers. Results may vary depending on the virtual machine configuration and hardware.
+Neither edition should be considered a stable release.
 
-## Project goals
+## TechOS Welcome
 
-- Keep the base system lightweight.
-- Provide a usable 64-bit Debian-based desktop on modest hardware.
-- Maintain a simple JWM interface.
-- Develop TechOS-branded applications and system tools.
-- Build a recognizable TechOS visual identity.
+The main edition includes the TechOS Welcome application. Run it on a Debian-based development system with Python 3 and Tkinter:
+
+```sh
+python3 apps/techos-welcome/src/techos_welcome.py
+```
+
+Build its Debian package (requires `dpkg-deb`):
+
+```sh
+sh scripts/build-deb.sh
+```
 
 ## Building
 
-Build instructions and scripts are maintained in the repository. Start with:
+For the main Live ISO, configure and build with:
 
-- [Build Guide](docs/BUILD.md)
-- [Development Guide](docs/DEVELOPMENT.md)
-- [Testing Guide](docs/TESTING.md)
+```sh
+./scripts/configure-iso.sh
+sudo ./scripts/build-iso.sh
+```
+
+See the [Build Guide](docs/BUILD.md), [Development Guide](docs/DEVELOPMENT.md), and [Testing Guide](docs/TESTING.md) for current project instructions. Build steps and available targets may differ between editions.
 
 ## Documentation
 
